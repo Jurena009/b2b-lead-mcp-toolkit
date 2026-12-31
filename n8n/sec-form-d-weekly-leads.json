@@ -1,18 +1,53 @@
 {
-  "name": "Weekly SEC Form D Funded Startups -> B2B Enrichment (Apify)",
+  "name": "Weekly SEC Form D Funded Startups -> B2B Enrichment & CSV (Apify)",
   "nodes": [
     {
       "parameters": {
-        "content": "### How it works\nEvery Monday at 9:00 AM, this workflow pulls newly filed US startups from **SEC EDGAR Form D** (excluding passive investment funds/SPVs and Form D/A amendments) using the zero-browser Apify Actor `juki009/funded-startups-formd-enricher`, enriches each startup with website, emails, LinkedIn, tech stack & DMARC status, and filters to companies with a verified website ready for HubSpot, Notion, Clay, or Google Sheets.\n\n### Setup\n1. Create a free Apify account (includes $5/month free usage — ~20 runs of 20 leads at ~$0.24/run).\n2. Open the **Run SEC Form D Scraper (Apify)** HTTP Request node and replace `YOUR_APIFY_TOKEN` in the `Authorization: Bearer ...` header.\n3. Connect your CRM or Google Sheets node to the `true` output of **Filter Startups With Website** and click **Test workflow**.",
-        "height": 340,
-        "width": 440,
+        "content": "### How it works\nEvery Monday at 9:00 AM, this workflow pulls newly filed US startups from **SEC EDGAR Form D** (excluding passive investment funds/SPVs and Form D/A amendments) using the zero-browser Apify Actor `juki009/funded-startups-formd-enricher` with **Watch Mode** enabled (`onlyNewSinceLastRun: true`) so weekly runs only return net-new companies. It filters to startups with a verified website, formats clean CRM columns, and exports a ready-to-use CSV.\n\n### Setup\n1. Create a free Apify account ($5/mo free credit — ~$0.24 per 20 enriched leads).\n2. Open **Run SEC Form D Scraper (Apify)** and replace `YOUR_APIFY_TOKEN` in the `Authorization: Bearer ...` header.\n3. Click **Test workflow** to generate your CSV (or swap the final node for Google Sheets / HubSpot / Slack).\n\n### Customization\nAdjust `minAmountRaisedUsd`, `daysBack`, or `maxResults` in the HTTP Request JSON body to match your ICP.",
+        "height": 380,
+        "width": 460,
         "color": 4
       },
       "id": "sticky-overview-1",
       "name": "Workflow Overview",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
-      "position": [220, -100]
+      "position": [
+        180,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 1. Trigger & Pull Net-New Filings\nRuns weekly and calls Apify in Watch Mode to avoid duplicate startups.",
+        "height": 110,
+        "width": 430,
+        "color": 7
+      },
+      "id": "sticky-section-1",
+      "name": "Section 1 Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        220,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 2. Qualify, Format & Export CSV\nKeeps startups with live websites, maps CRM fields, and writes a CSV file.",
+        "height": 110,
+        "width": 660,
+        "color": 7
+      },
+      "id": "sticky-section-2",
+      "name": "Section 2 Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        720,
+        440
+      ]
     },
     {
       "parameters": {
@@ -20,7 +55,9 @@
           "interval": [
             {
               "field": "weeks",
-              "triggerAtDay": [1],
+              "triggerAtDay": [
+                1
+              ],
               "triggerAtHour": 9
             }
           ]
@@ -30,7 +67,10 @@
       "name": "Every Monday 9AM",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
-      "position": [240, 300]
+      "position": [
+        240,
+        280
+      ]
     },
     {
       "parameters": {
@@ -47,7 +87,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"daysBack\": 7,\n  \"excludeInvestmentFunds\": true,\n  \"includeAmendments\": false,\n  \"minAmountRaisedUsd\": 250000,\n  \"enrichWebsites\": true,\n  \"includeLlmSummary\": true,\n  \"maxResults\": 25\n}",
+        "jsonBody": "{\n  \"daysBack\": 7,\n  \"excludeInvestmentFunds\": true,\n  \"includeAmendments\": false,\n  \"minAmountRaisedUsd\": 250000,\n  \"enrichWebsites\": true,\n  \"includeLlmSummary\": true,\n  \"onlyNewSinceLastRun\": true,\n  \"watchStateName\": \"n8n-weekly-formd-watch\",\n  \"maxResults\": 25\n}",
         "options": {
           "timeout": 120000
         }
@@ -56,7 +96,10 @@
       "name": "Run SEC Form D Scraper (Apify)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [500, 300]
+      "position": [
+        500,
+        280
+      ]
     },
     {
       "parameters": {
@@ -73,7 +116,96 @@
       "name": "Filter Startups With Website",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
-      "position": [760, 300]
+      "position": [
+        760,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "col-company",
+              "name": "companyName",
+              "value": "={{ $json.companyName }}",
+              "type": "string"
+            },
+            {
+              "id": "col-amount",
+              "name": "amountSoldUsd",
+              "value": "={{ $json.amountSoldUsd }}",
+              "type": "number"
+            },
+            {
+              "id": "col-date",
+              "name": "filingDate",
+              "value": "={{ $json.filingDate }}",
+              "type": "string"
+            },
+            {
+              "id": "col-founder",
+              "name": "primaryFounder",
+              "value": "={{ $json.primaryFounder }}",
+              "type": "string"
+            },
+            {
+              "id": "col-website",
+              "name": "website",
+              "value": "={{ $json.website }}",
+              "type": "string"
+            },
+            {
+              "id": "col-email",
+              "name": "primaryEmail",
+              "value": "={{ $json.primaryEmail }}",
+              "type": "string"
+            },
+            {
+              "id": "col-linkedin",
+              "name": "linkedinUrl",
+              "value": "={{ $json.linkedinUrl }}",
+              "type": "string"
+            },
+            {
+              "id": "col-hook",
+              "name": "pitchHook",
+              "value": "={{ $json.pitchHook }}",
+              "type": "string"
+            },
+            {
+              "id": "col-sec",
+              "name": "secFilingUrl",
+              "value": "={{ $json.secFilingUrl }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-crm-fields-1",
+      "name": "Format CRM Lead Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1020,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "options": {
+          "fileName": "sec-form-d-weekly-leads.csv"
+        }
+      },
+      "id": "convert-csv-1",
+      "name": "Export Leads to CSV",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1260,
+        260
+      ]
     }
   ],
   "connections": {
@@ -93,6 +225,28 @@
         [
           {
             "node": "Filter Startups With Website",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Startups With Website": {
+      "main": [
+        [
+          {
+            "node": "Format CRM Lead Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format CRM Lead Fields": {
+      "main": [
+        [
+          {
+            "node": "Export Leads to CSV",
             "type": "main",
             "index": 0
           }
