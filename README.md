@@ -46,13 +46,21 @@ Below is actual unedited output captured from [`examples/sample-sec-form-d-dec30
 
 ## Ready-to-Import n8n Workflows
 
-1. **[`n8n/sec-form-d-weekly-leads.json`](n8n/sec-form-d-weekly-leads.json)** — Weekly Monday 9AM automated **SEC Form D + TechCrunch + YC** newly funded startup pipeline (`~$0.24` per 20 leads).
-2. **[`n8n/podcast-outreach-miner.json`](n8n/podcast-outreach-miner.json)** — 4-second **Active B2B Podcast Host Email & Guest/Sponsor Outreach** pipeline (`~$0.12` per 25 leads), pre-filtered for `acceptsGuests == true`.
+1. **[`n8n/sec-form-d-weekly-leads.json`](n8n/sec-form-d-weekly-leads.json)** — Weekly Monday 9AM automated **SEC Form D + TechCrunch + YC** newly funded startup pipeline with **Watch Mode** (`onlyNewSinceLastRun: true`) + CSV export (`~$0.24` per 20 leads).
+2. **[`n8n/podcast-outreach-miner.json`](n8n/podcast-outreach-miner.json)** — 4-second **Active B2B Podcast Host Email & Guest/Sponsor Outreach** pipeline + CSV export (`~$0.12` per 25 leads), pre-filtered for `acceptsGuests == true`.
+3. **[`n8n/shopify-klaviyo-qualifier.json`](n8n/shopify-klaviyo-qualifier.json)** — 2-second **Shopify Store App-Stack & Klaviyo Lead Qualifier** pipeline + CSV export (`~$0.05` per 10 stores) for ecommerce & retention agencies.
 
 ### 3-Step Setup in n8n
-1. Open **n8n** → **Workflows** → **Import from File** and pick either JSON file in `n8n/`.
+1. Open **n8n** → **Workflows** → **Import from File** and pick any JSON file in `n8n/`.
 2. Get an Apify API token (Apify includes **$5/month in free usage** — enough for hundreds of runs).
 3. Replace `YOUR_APIFY_TOKEN` in the HTTP Request `Authorization: Bearer ...` header and click **Test workflow**.
+
+---
+
+## Verified Sample CSV Datasets
+
+- **[`examples/sample-sec-form-d-dec30.csv`](examples/sample-sec-form-d-dec30.csv)** — 12 verified SEC EDGAR Form D operating startups (Dec 30, 2026) with raise amounts, founders, websites & SEC XML links.
+- **[`examples/sample-b2b-podcasts-dec31.csv`](examples/sample-b2b-podcasts-dec31.csv)** — 11 active B2B SaaS & founder podcasts (Dec 31, 2026) with direct RSS host emails, publishing cadence & sponsor signals.
 
 ---
 
