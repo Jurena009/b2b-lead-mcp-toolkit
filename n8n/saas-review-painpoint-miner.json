@@ -1,0 +1,249 @@
+{
+  "name": "Atlassian & WordPress B2B SaaS Pain-Point & Churn Miner -> CSV (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### How it works\nMines 1–3 star critical reviews from **Atlassian Marketplace** and **WordPress.org Plugins** via `juki009/b2b-app-painpoint-miner` ($5.00/1k analyzed reviews) to surface SaaS churn signals, switching intent, clustered complaints, and urgency scores. Filters high-severity pain points, formats outreach/product research columns, and exports a clean CSV.\n\n### Setup\n1. Create a free Apify account ($5/mo free credit — ~$0.10 per 20 analyzed critical reviews).\n2. Open **Run SaaS Pain-Point Miner (Apify)** and replace `YOUR_APIFY_TOKEN` in the `Authorization: Bearer ...` header.\n3. Change `searchQuery` (`\"time tracking\"`) to your competitor category or plugin niche and click **Test workflow**.\n\n### Customization\nSwap **Export SaaS Pain Points to CSV** with Notion, Airtable, or Slack to feed product roadmap research or competitor-switching outbound campaigns.",
+        "height": 380,
+        "width": 460,
+        "color": 4
+      },
+      "id": "sticky-overview-pain-1",
+      "name": "Workflow Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 1. Trigger & Mine Critical Reviews\nCollects 1–3 star reviews with churn & switching-intent scoring.",
+        "height": 110,
+        "width": 430,
+        "color": 7
+      },
+      "id": "sticky-section-pain-1",
+      "name": "Section 1 Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        220,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 2. Filter High-Severity Pain Points & Export CSV\nKeeps urgent complaints (severity >= 50), formats fields, and writes a CSV.",
+        "height": 110,
+        "width": 660,
+        "color": 7
+      },
+      "id": "sticky-section-pain-2",
+      "name": "Section 2 Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        720,
+        440
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "manual-trigger-pain-1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/juki009~b2b-app-painpoint-miner/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_APIFY_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"platforms\": [\"atlassian\", \"wordpress\"],\n  \"searchQuery\": \"time tracking\",\n  \"maxAppsPerPlatform\": 3,\n  \"maxReviewsPerApp\": 5,\n  \"maxStars\": 3,\n  \"includeLlmSummary\": true\n}",
+        "options": {
+          "timeout": 90000
+        }
+      },
+      "id": "http-pain-1",
+      "name": "Run SaaS Pain-Point Miner (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $json.painSeverityScore }}",
+              "operation": "largerEqual",
+              "value2": 50
+            }
+          ]
+        }
+      },
+      "id": "filter-pain-1",
+      "name": "Filter High-Severity Pain Points",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        760,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "col-platform",
+              "name": "platform",
+              "value": "={{ $json.platform }}",
+              "type": "string"
+            },
+            {
+              "id": "col-app",
+              "name": "appName",
+              "value": "={{ $json.appName }}",
+              "type": "string"
+            },
+            {
+              "id": "col-stars",
+              "name": "reviewStars",
+              "value": "={{ $json.reviewStars }}",
+              "type": "number"
+            },
+            {
+              "id": "col-category",
+              "name": "primaryPainCategory",
+              "value": "={{ $json.primaryPainCategory }}",
+              "type": "string"
+            },
+            {
+              "id": "col-severity",
+              "name": "painSeverityScore",
+              "value": "={{ $json.painSeverityScore }}",
+              "type": "number"
+            },
+            {
+              "id": "col-switch",
+              "name": "switchingIntent",
+              "value": "={{ $json.switchingIntent }}",
+              "type": "boolean"
+            },
+            {
+              "id": "col-hook",
+              "name": "opportunityHook",
+              "value": "={{ $json.opportunityHook }}",
+              "type": "string"
+            },
+            {
+              "id": "col-title",
+              "name": "reviewTitle",
+              "value": "={{ $json.reviewTitle }}",
+              "type": "string"
+            },
+            {
+              "id": "col-url",
+              "name": "appUrl",
+              "value": "={{ $json.appUrl }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-pain-fields-1",
+      "name": "Format Pain-Point Outreach Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1020,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "options": {
+          "fileName": "saas-painpoints-leads.csv"
+        }
+      },
+      "id": "convert-csv-pain-1",
+      "name": "Export SaaS Pain Points to CSV",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1260,
+        260
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run SaaS Pain-Point Miner (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run SaaS Pain-Point Miner (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Filter High-Severity Pain Points",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter High-Severity Pain Points": {
+      "main": [
+        [
+          {
+            "node": "Format Pain-Point Outreach Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Pain-Point Outreach Fields": {
+      "main": [
+        [
+          {
+            "node": "Export SaaS Pain Points to CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
