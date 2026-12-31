@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "apify-b2b-leads": {
+      "url": "https://mcp.apify.com/?actors=juki009/funded-startups-formd-enricher,juki009/podcast-host-email-sponsor-miner,juki009/b2b-company-intel-enricher,juki009/shopify-store-intel-qualifier,juki009/b2b-app-painpoint-miner",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}
