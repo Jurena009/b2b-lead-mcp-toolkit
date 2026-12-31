@@ -3,6 +3,19 @@
   "nodes": [
     {
       "parameters": {
+        "content": "### How it works\nEvery Monday at 9:00 AM, this workflow pulls newly filed US startups from **SEC EDGAR Form D** (excluding passive investment funds/SPVs and Form D/A amendments) using the zero-browser Apify Actor `juki009/funded-startups-formd-enricher`, enriches each startup with website, emails, LinkedIn, tech stack & DMARC status, and filters to companies with a verified website ready for HubSpot, Notion, Clay, or Google Sheets.\n\n### Setup\n1. Create a free Apify account (includes $5/month free usage — ~20 runs of 20 leads at ~$0.24/run).\n2. Open the **Run SEC Form D Scraper (Apify)** HTTP Request node and replace `YOUR_APIFY_TOKEN` in the `Authorization: Bearer ...` header.\n3. Connect your CRM or Google Sheets node to the `true` output of **Filter Startups With Website** and click **Test workflow**.",
+        "height": 340,
+        "width": 440,
+        "color": 4
+      },
+      "id": "sticky-overview-1",
+      "name": "Workflow Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [220, -100]
+    },
+    {
+      "parameters": {
         "rule": {
           "interval": [
             {
