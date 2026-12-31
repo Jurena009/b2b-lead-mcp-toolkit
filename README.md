@@ -49,6 +49,7 @@ Below is actual unedited output captured from [`examples/sample-sec-form-d-dec30
 1. **[`n8n/sec-form-d-weekly-leads.json`](n8n/sec-form-d-weekly-leads.json)** — Weekly Monday 9AM automated **SEC Form D + TechCrunch + YC** newly funded startup pipeline with **Watch Mode** (`onlyNewSinceLastRun: true`) + CSV export (`~$0.24` per 20 leads).
 2. **[`n8n/podcast-outreach-miner.json`](n8n/podcast-outreach-miner.json)** — 4-second **Active B2B Podcast Host Email & Guest/Sponsor Outreach** pipeline + CSV export (`~$0.12` per 25 leads), pre-filtered for `acceptsGuests == true`.
 3. **[`n8n/shopify-klaviyo-qualifier.json`](n8n/shopify-klaviyo-qualifier.json)** — 2-second **Shopify Store App-Stack & Klaviyo Lead Qualifier** pipeline + CSV export (`~$0.05` per 10 stores) for ecommerce & retention agencies.
+4. **[`n8n/b2b-company-dns-hiring-enricher.json`](n8n/b2b-company-dns-hiring-enricher.json)** — 3-second **B2B Company Enrichment (ATS Hiring, DNS CRM, DMARC & `llms.txt`)** pipeline + CSV export (`~$0.05` per 10 companies) for Clay/outbound workflows.
 
 ### 3-Step Setup in n8n
 1. Open **n8n** → **Workflows** → **Import from File** and pick any JSON file in `n8n/`.
