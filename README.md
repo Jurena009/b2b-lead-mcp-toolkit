@@ -1,6 +1,8 @@
 # B2B Lead Generation & Startup Funding MCP Toolkit (Apify + n8n + Claude)
 
-Ready-to-use **MCP configurations**, **n8n workflow templates**, and **verified sample outputs** for automating high-intent B2B lead generation without paying **$150–$400/month** in fixed SaaS subscriptions or **$50–$80/1k** scraper markups.
+> **Interactive Showcase & Savings Calculator:** [jurena009.github.io/b2b-lead-mcp-toolkit](https://jurena009.github.io/b2b-lead-mcp-toolkit/)
+
+Ready-to-use **MCP configurations**, **5-node n8n workflow templates**, and **verified sample outputs** for automating high-intent B2B lead generation without paying **$150–$400/month** in fixed SaaS subscriptions or **$50–$80/1k** scraper markups.
 
 Powered by 5 fast, zero-browser, **Pay-Per-Event** Apify Actors (`~$0.12–$0.24` per 20–25 leads) — **no monthly fees, no API keys for SEC/RSS, and transparent output verification**.
 
@@ -50,6 +52,7 @@ Below is actual unedited output captured from [`examples/sample-sec-form-d-dec30
 2. **[`n8n/podcast-outreach-miner.json`](n8n/podcast-outreach-miner.json)** — 4-second **Active B2B Podcast Host Email & Guest/Sponsor Outreach** pipeline + CSV export (`~$0.12` per 25 leads), pre-filtered for `acceptsGuests == true`.
 3. **[`n8n/shopify-klaviyo-qualifier.json`](n8n/shopify-klaviyo-qualifier.json)** — 2-second **Shopify Store App-Stack & Klaviyo Lead Qualifier** pipeline + CSV export (`~$0.05` per 10 stores) for ecommerce & retention agencies.
 4. **[`n8n/b2b-company-dns-hiring-enricher.json`](n8n/b2b-company-dns-hiring-enricher.json)** — 3-second **B2B Company Enrichment (ATS Hiring, DNS CRM, DMARC & `llms.txt`)** pipeline + CSV export (`~$0.05` per 10 companies) for Clay/outbound workflows.
+5. **[`n8n/saas-review-painpoint-miner.json`](n8n/saas-review-painpoint-miner.json)** — 8-second **Atlassian & WordPress B2B SaaS Pain-Point & Churn Miner** pipeline + CSV export (`~$0.10` per 20 analyzed reviews).
 
 ### 3-Step Setup in n8n
 1. Open **n8n** → **Workflows** → **Import from File** and pick any JSON file in `n8n/`.
