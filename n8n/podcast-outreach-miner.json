@@ -2,15 +2,25 @@
   "name": "B2B Podcast Host Email & Sponsor Outreach Miner (Apify -> n8n)",
   "nodes": [
     {
+      "parameters": {
+        "content": "### How it works\nQueries Apple Podcasts & live RSS feeds in ~4 seconds via `juki009/podcast-host-email-sponsor-miner` to find **active B2B podcasts** (published within the last 90 days) with verified `<itunes:owner>` RSS host emails (never guessed), guest-booking signals, and last-8-episode sponsor detections. The IF node keeps only shows actively accepting guests.\n\n### Setup\n1. Create a free Apify account (includes $5/month free credit — ~$0.12 per 25 verified podcast leads at $4.90/1k).\n2. Open **Run Podcast Host Email Scraper (Apify)** and replace `YOUR_APIFY_TOKEN` in the `Authorization: Bearer ...` header.\n3. Edit `searchQueries` (`[\"B2B SaaS\", \"AI startups\"]`) to match your target niche, attach Google Sheets / Instantly / Smartlead to the `true` output, and click **Test workflow**.",
+        "height": 340,
+        "width": 440,
+        "color": 4
+      },
+      "id": "sticky-overview-podcast-1",
+      "name": "Workflow Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [220, -100]
+    },
+    {
       "parameters": {},
       "id": "manual-trigger-1",
       "name": "Manual Trigger",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
-      "position": [
-        240,
-        300
-      ]
+      "position": [240, 300]
     },
     {
       "parameters": {
@@ -36,10 +46,7 @@
       "name": "Run Podcast Host Email Scraper (Apify)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [
-        500,
-        300
-      ]
+      "position": [500, 300]
     },
     {
       "parameters": {
@@ -56,10 +63,7 @@
       "name": "Filter Shows Accepting Guests",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
-      "position": [
-        760,
-        300
-      ]
+      "position": [760, 300]
     }
   ],
   "connections": {
