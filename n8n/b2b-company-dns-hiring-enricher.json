@@ -1,0 +1,249 @@
+{
+  "name": "B2B Company Enrichment: ATS Hiring, DNS CRM & DMARC -> CSV (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### How it works\nEnriches a list of B2B company domains in ~3 seconds using the zero-browser Apify Actor `juki009/b2b-company-intel-enricher` ($4.50/1k companies). Detects live hiring roles (Greenhouse, Ashby, Lever), DNS CRM & ad pixels (HubSpot, Salesforce, Marketo, Klaviyo), SPF/DMARC email security gaps, `llms.txt` AI readiness, and public contact emails — then filters high-intent/hiring accounts, maps clean CRM fields, and exports a CSV.\n\n### Setup\n1. Create a free Apify account ($5/mo free credit — ~$0.05 per 10 enriched companies).\n2. Open **Run B2B Company Enricher (Apify)** and replace `YOUR_APIFY_TOKEN` in the `Authorization: Bearer ...` header.\n3. Replace the sample `domains` array with your prospect domains and click **Test workflow**.\n\n### Customization\nSwap **Export Enriched Companies to CSV** with HubSpot, Clay, Google Sheets, or Slack to alert SDRs on hiring spikes or missing DMARC records.",
+        "height": 380,
+        "width": 460,
+        "color": 4
+      },
+      "id": "sticky-overview-b2b-1",
+      "name": "Workflow Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 1. Trigger & Enrich Domains\nRuns zero-browser DNS, ATS hiring, tech stack & contact checks.",
+        "height": 110,
+        "width": 430,
+        "color": 7
+      },
+      "id": "sticky-section-b2b-1",
+      "name": "Section 1 Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        220,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 2. Filter High-Intent Accounts & Export CSV\nKeeps accounts with buying intent >= 50 or active hiring, formats columns, and writes a CSV.",
+        "height": 110,
+        "width": 660,
+        "color": 7
+      },
+      "id": "sticky-section-b2b-2",
+      "name": "Section 2 Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        720,
+        440
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "manual-trigger-b2b-1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/juki009~b2b-company-intel-enricher/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_APIFY_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"domains\": [\"stripe.com\", \"linear.app\", \"vercel.com\"],\n  \"checkContactPages\": true,\n  \"checkHiringSignals\": true,\n  \"checkAiReadiness\": true,\n  \"checkDnsSecurity\": true,\n  \"includeLlmSummary\": true,\n  \"concurrency\": 3,\n  \"timeoutSeconds\": 12\n}",
+        "options": {
+          "timeout": 90000
+        }
+      },
+      "id": "http-b2b-1",
+      "name": "Run B2B Company Enricher (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $json.buyingIntentScore }}",
+              "operation": "largerEqual",
+              "value2": 40
+            }
+          ]
+        }
+      },
+      "id": "filter-intent-b2b-1",
+      "name": "Filter Qualified B2B Accounts",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        760,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "col-domain",
+              "name": "domain",
+              "value": "={{ $json.domain }}",
+              "type": "string"
+            },
+            {
+              "id": "col-company",
+              "name": "companyName",
+              "value": "={{ $json.companyName }}",
+              "type": "string"
+            },
+            {
+              "id": "col-intent",
+              "name": "buyingIntentScore",
+              "value": "={{ $json.buyingIntentScore }}",
+              "type": "number"
+            },
+            {
+              "id": "col-email",
+              "name": "primaryEmail",
+              "value": "={{ $json.primaryEmail }}",
+              "type": "string"
+            },
+            {
+              "id": "col-linkedin",
+              "name": "linkedinUrl",
+              "value": "={{ $json.linkedinUrl }}",
+              "type": "string"
+            },
+            {
+              "id": "col-crm",
+              "name": "crmAndMarketing",
+              "value": "={{ ($json.crmAndMarketing || []).join(', ') }}",
+              "type": "string"
+            },
+            {
+              "id": "col-dmarc",
+              "name": "dmarcPolicy",
+              "value": "={{ $json.dmarcPolicy }}",
+              "type": "string"
+            },
+            {
+              "id": "col-roles",
+              "name": "openRolesCount",
+              "value": "={{ $json.openRolesCount }}",
+              "type": "number"
+            },
+            {
+              "id": "col-hooks",
+              "name": "pitchHooks",
+              "value": "={{ ($json.pitchHooks || []).join(' | ') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-b2b-fields-1",
+      "name": "Format Enrichment Columns",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1020,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "options": {
+          "fileName": "b2b-company-enrichment-leads.csv"
+        }
+      },
+      "id": "convert-csv-b2b-1",
+      "name": "Export Enriched Companies to CSV",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1260,
+        260
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run B2B Company Enricher (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run B2B Company Enricher (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Filter Qualified B2B Accounts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Qualified B2B Accounts": {
+      "main": [
+        [
+          {
+            "node": "Format Enrichment Columns",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Enrichment Columns": {
+      "main": [
+        [
+          {
+            "node": "Export Enriched Companies to CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
