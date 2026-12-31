@@ -1,0 +1,248 @@
+{
+  "name": "Shopify Store App-Stack & Klaviyo Lead Qualifier -> CSV (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### How it works\nScans a list of Shopify store domains in ~2 seconds per batch using the zero-browser Apify Actor `juki009/shopify-store-intel-qualifier` ($4.50/1k stores). Detects 55+ installed apps (Klaviyo, Attentive, Recharge, Triple Whale, Gorgias, Rebuy), ad pixels, average catalog pricing, stockout %, and public contact emails — then filters confirmed Shopify stores, formats clean outreach columns, and exports a ready-to-use CSV.\n\n### Setup\n1. Create a free Apify account ($5/mo free credit — ~$0.05 per 10 qualified Shopify stores).\n2. Open **Run Shopify Store Qualifier (Apify)** and replace `YOUR_APIFY_TOKEN` in the `Authorization: Bearer ...` header.\n3. Replace the sample `storeUrls` array with your prospect Shopify domains and click **Test workflow**.\n\n### Customization\nSwap **Export Shopify Leads to CSV** with Google Sheets, HubSpot, Clay, or Instantly to pitch stores missing Klaviyo, reviews, or BNPL.",
+        "height": 380,
+        "width": 460,
+        "color": 4
+      },
+      "id": "sticky-overview-shopify-1",
+      "name": "Workflow Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 1. Trigger & Qualify Shopify Domains\nRuns zero-browser app, pixel, catalog & stockout detection.",
+        "height": 110,
+        "width": 430,
+        "color": 7
+      },
+      "id": "sticky-section-shopify-1",
+      "name": "Section 1 Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        220,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 2. Filter Confirmed Stores & Export CSV\nDrops non-Shopify/blocked domains, maps agency columns, and writes a CSV.",
+        "height": 110,
+        "width": 660,
+        "color": 7
+      },
+      "id": "sticky-section-shopify-2",
+      "name": "Section 2 Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        720,
+        440
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "manual-trigger-shopify-1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/juki009~shopify-store-intel-qualifier/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_APIFY_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"storeUrls\": [\"allbirds.com\", \"beardbrand.com\", \"deathwishcoffee.com\"],\n  \"analyzeCatalog\": true,\n  \"crawlContactPage\": true,\n  \"includeLlmSummary\": true,\n  \"concurrency\": 3,\n  \"timeoutSeconds\": 12\n}",
+        "options": {
+          "timeout": 90000
+        }
+      },
+      "id": "http-shopify-1",
+      "name": "Run Shopify Store Qualifier (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.isShopify }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "filter-shopify-1",
+      "name": "Filter Confirmed Shopify Stores",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        760,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "col-domain",
+              "name": "domain",
+              "value": "={{ $json.domain }}",
+              "type": "string"
+            },
+            {
+              "id": "col-store",
+              "name": "storeName",
+              "value": "={{ $json.storeName }}",
+              "type": "string"
+            },
+            {
+              "id": "col-tier",
+              "name": "storeTier",
+              "value": "={{ $json.storeTier }}",
+              "type": "string"
+            },
+            {
+              "id": "col-score",
+              "name": "agencyOpportunityScore",
+              "value": "={{ $json.agencyOpportunityScore }}",
+              "type": "number"
+            },
+            {
+              "id": "col-avg-price",
+              "name": "avgProductPrice",
+              "value": "={{ $json.avgProductPrice }}",
+              "type": "number"
+            },
+            {
+              "id": "col-oos",
+              "name": "outOfStockPercent",
+              "value": "={{ $json.outOfStockPercent }}",
+              "type": "number"
+            },
+            {
+              "id": "col-email-sms",
+              "name": "emailSmsApps",
+              "value": "={{ ($json.emailSmsApps || []).join(', ') }}",
+              "type": "string"
+            },
+            {
+              "id": "col-apps",
+              "name": "installedApps",
+              "value": "={{ ($json.installedApps || []).join(', ') }}",
+              "type": "string"
+            },
+            {
+              "id": "col-email",
+              "name": "primaryEmail",
+              "value": "={{ $json.primaryEmail }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-shopify-fields-1",
+      "name": "Format Agency Outreach Columns",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1020,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "options": {
+          "fileName": "shopify-qualified-leads.csv"
+        }
+      },
+      "id": "convert-csv-shopify-1",
+      "name": "Export Shopify Leads to CSV",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1260,
+        260
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run Shopify Store Qualifier (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Shopify Store Qualifier (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Filter Confirmed Shopify Stores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Confirmed Shopify Stores": {
+      "main": [
+        [
+          {
+            "node": "Format Agency Outreach Columns",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Agency Outreach Columns": {
+      "main": [
+        [
+          {
+            "node": "Export Shopify Leads to CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
