@@ -1,0 +1,92 @@
+{
+  "name": "B2B Podcast Host Email & Sponsor Outreach Miner (Apify -> n8n)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/juki009~podcast-host-email-sponsor-miner/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_APIFY_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"searchQueries\": [\"B2B SaaS\", \"AI startups\"],\n  \"country\": \"US\",\n  \"onlyWithEmail\": true,\n  \"onlyActiveShows\": true,\n  \"maxDaysSinceLastEpisode\": 90,\n  \"maxResults\": 25,\n  \"includeLlmSummary\": true\n}",
+        "options": {
+          "timeout": 90000
+        }
+      },
+      "id": "http-podcast-1",
+      "name": "Run Podcast Host Email Scraper (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.acceptsGuests }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "filter-guests-1",
+      "name": "Filter Shows Accepting Guests",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        760,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run Podcast Host Email Scraper (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Podcast Host Email Scraper (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Filter Shows Accepting Guests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
