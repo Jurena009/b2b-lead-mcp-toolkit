@@ -1,6 +1,6 @@
 # B2B Lead Generation & Startup Funding MCP Toolkit (Apify + n8n + Claude)
 
-> **Interactive Showcase & Savings Calculator:** [jurena009.github.io/b2b-lead-mcp-toolkit](https://jurena009.github.io/b2b-lead-mcp-toolkit/)
+> **Interactive Showcase & Savings Calculator:** [jurena009.github.io/b2b-lead-mcp-toolkit](https://jurena009.github.io/b2b-lead-mcp-toolkit/) · **Claude Code / Cursor Agent Skills (Zero API Keys):** [agensi.io/creators/juki009](https://www.agensi.io/creators/juki009)
 
 Ready-to-use **MCP configurations**, **5-node n8n workflow templates**, and **verified sample outputs** for automating high-intent B2B lead generation without paying **$150–$400/month** in fixed SaaS subscriptions or **$50–$80/1k** scraper markups.
 
