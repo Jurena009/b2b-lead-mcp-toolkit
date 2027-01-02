@@ -1,6 +1,21 @@
 # B2B Lead Generation & Startup Funding MCP Toolkit (Apify + n8n + Claude)
 
-> **Interactive Showcase & Savings Calculator:** [jurena009.github.io/b2b-lead-mcp-toolkit](https://jurena009.github.io/b2b-lead-mcp-toolkit/) · **Claude Code / Cursor Agent Skills (Zero API Keys):** [agensi.io/creators/juki009](https://www.agensi.io/creators/juki009)
+> **Interactive Showcase & Savings Calculator:** [jurena009.github.io/b2b-lead-mcp-toolkit](https://jurena009.github.io/b2b-lead-mcp-toolkit/) · **5 Live Claude Code / Cursor Agent Skills (Zero API Keys):** [agensi.io/creators/juki009](https://www.agensi.io/creators/juki009) · **4-Skill Bundle ($39, Save 43%):** [Complete B2B Lead Gen Suite](https://www.agensi.io/bundles/complete-b2b-lead-gen-signal-suite)
+
+## Live AI Agent Skills (Claude Code, Cursor & Codex — Zero API Keys)
+
+Prefer one-click installable Agent Skills with built-in deterministic Python 0–100 scoring, Watch Mode deduplication, and hosted email verification (no Apify account or API keys needed)?
+
+| Agent Skill on Agensi.io | What It Does | Launch Price | Direct Link |
+| :--- | :--- | :---: | :--- |
+| **B2B Lead List Deduplicator & ICP Scorer** | Clean messy CSV/JSON lists, canonicalize domains, strip role/disposable emails, Watch Mode & Tier A/B/C scoring | **Free ($0)** | [Install Free](https://www.agensi.io/skills/b2b-lead-list-deduplicator-icp-scorer) |
+| **SEC Form D Funded Startup Radar** | Same-day US Form D startups (strips ~66% passive funds), founder email waterfall & 0–100 scoring | **$15** *(reg. $19)* | [Open Skill](https://www.agensi.io/skills/sec-form-d-funded-startup-radar) |
+| **B2B Hiring Signal & Decision-Maker Hunter** | Live hiring spikes across Workday/LinkedIn/Google/Apollo, employer clustering & hiring manager waterfall | **$15** *(reg. $19)* | [Open Skill](https://www.agensi.io/skills/b2b-hiring-signal-decision-maker-hunter) |
+| **Active B2B Podcast Host Email Miner** | Active shows (<90d), direct RSS `<itunes:owner>` emails, guest/sponsor 0–100 ranking & pitch hooks | **$12** *(reg. $15)* | [Open Skill](https://www.agensi.io/skills/active-b2b-podcast-host-email-miner) |
+| **Shopify Klaviyo & App Stack Qualifier** | Live 55+ app detection, avg SKU price, stockout % & retention/CRO gap scoring 0–100 | **$12** *(reg. $15)* | [Open Skill](https://www.agensi.io/skills/shopify-klaviyo-app-stack-qualifier) |
+| **Complete B2B Lead Gen & Signal Suite (All 4 Paid)** | All 4 paid intelligence skills in one bundle (Save $29 / 43% off $68) | **$39 Bundle** | [Get Bundle](https://www.agensi.io/bundles/complete-b2b-lead-gen-signal-suite) |
+
+---
 
 Ready-to-use **MCP configurations**, **5-node n8n workflow templates**, and **verified sample outputs** for automating high-intent B2B lead generation without paying **$150–$400/month** in fixed SaaS subscriptions or **$50–$80/1k** scraper markups.
 
