@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jurena009.github.io/b2b-lead-mcp-toolkit/sitemap.xml
